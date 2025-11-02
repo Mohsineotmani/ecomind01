@@ -143,11 +143,11 @@ export default function DriverDashboard() {
 
         {/* Map */}
         <div className="lg:col-span-3">
-          <Card className="shadow-card h-[calc(100vh-8rem)]">
+          <div className="shadow-card h-[calc(100vh-8rem)] rounded-lg overflow-hidden">
             <MapContainer
               center={[48.8566, 2.3522]}
               zoom={13}
-              style={{ height: "100%", width: "100%", borderRadius: "var(--radius)" }}
+              style={{ height: "100%", width: "100%" }}
             >
               <TileLayer
                 attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
@@ -176,7 +176,7 @@ export default function DriverDashboard() {
                 />
               )}
             </MapContainer>
-          </Card>
+          </div>
         </div>
       </div>
     </div>

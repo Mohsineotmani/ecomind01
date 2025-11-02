@@ -1,6 +1,6 @@
 import { useState } from "react";
-import { MapContainer, TileLayer, Marker, Popup, Polyline } from "react-leaflet";
 import { Icon } from "leaflet";
+import LeafletMap from "@/components/LeafletMap";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Trash2, Navigation, RefreshCw, Home } from "lucide-react";
@@ -143,39 +143,8 @@ export default function DriverDashboard() {
 
         {/* Map */}
         <div className="lg:col-span-3">
-          <div className="shadow-card h-[calc(100vh-8rem)] rounded-lg overflow-hidden">
-            <MapContainer
-              center={[48.8566, 2.3522]}
-              zoom={13}
-              style={{ height: "100%", width: "100%" }}
-            >
-              <TileLayer
-                attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
-                url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
-              />
-              
-              {/* Markers for full bins */}
-              {mockBins.map((bin) => (
-                <Marker key={bin.id} position={[bin.lat, bin.lng]} icon={fullBinIcon}>
-                  <Popup>
-                    <div className="p-2">
-                      <p className="font-semibold">Full Bin Detected</p>
-                      <p className="text-sm text-muted-foreground">{bin.address}</p>
-                    </div>
-                  </Popup>
-                </Marker>
-              ))}
-
-              {/* Route polyline */}
-              {routeCoordinates.length > 0 && (
-                <Polyline
-                  positions={routeCoordinates}
-                  color="#00A86B"
-                  weight={4}
-                  opacity={0.7}
-                />
-              )}
-            </MapContainer>
+          <div className="shadow-card h:[calc(100vh-8rem)] rounded-lg overflow-hidden h-[calc(100vh-8rem)]">
+            <LeafletMap bins={mockBins} routeCoordinates={routeCoordinates} icon={fullBinIcon} />
           </div>
         </div>
       </div>
